@@ -1,3 +1,4 @@
+import base64
 from typing import Optional
 import flet as ft
 
@@ -47,9 +48,9 @@ class MainView:
 
         # Скриншот
         self.screenshot_img = ft.Image(
-            src_base64="",
+            src="",
             visible=False,
-            fit=ft.ImageFit.CONTAIN,
+            fit=ft.BoxFit.CONTAIN,
             border_radius=10,
         )
         self.screenshot_status = ft.Text(
@@ -116,14 +117,14 @@ class MainView:
         self.apps_grid.controls.clear()
         for app_name in self.state.apps:
             self.apps_grid.controls.append(
-                ft.ElevatedButton(
-                    text=app_name.capitalize(),
+                ft.Button(
+                    content=app_name.capitalize(),
                     bgcolor=BTN_BG_COLOR,
                     color=TEXT_PRIMARY,
                     style=ft.ButtonStyle(
                         shape=ft.RoundedRectangleBorder(radius=10),
                         side=ft.BorderSide(1, BORDER_COLOR),
-                        padding=ft.padding.symmetric(horizontal=14, vertical=12),
+                        padding=ft.Padding.symmetric(horizontal=14, vertical=12),
                     ),
                     on_click=self._cmd_handler("launch_app", {"app": app_name}),
                 )
@@ -168,7 +169,7 @@ class MainView:
         elif action == "screenshot":
             b64 = data.get("image_base64", "")
             if b64:
-                self.screenshot_img.src_base64 = b64
+                self.screenshot_img.src = base64.b64decode(b64)
                 self.screenshot_img.visible = True
                 self.screenshot_status.value = f"Обновлено ({data.get('width')}x{data.get('height')})"
                 self.page.update()
@@ -202,7 +203,7 @@ class MainView:
                 ft.IconButton(
                     icon=ft.Icons.SETTINGS_OUTLINED,
                     icon_color=TEXT_PRIMARY,
-                    on_click=lambda _: self.page.open(self.settings_dialog),
+                    on_click=lambda _: self.page.show_dialog(self.settings_dialog),
                 ),
             ],
         )
@@ -302,8 +303,8 @@ class MainView:
                         alignment=ft.MainAxisAlignment.SPACE_BETWEEN,
                         controls=[
                             ft.Text("ЭКРАН", size=12, weight=ft.FontWeight.BOLD, color=TEXT_SECONDARY),
-                            ft.ElevatedButton(
-                                "Скриншот",
+                            ft.Button(
+                                content="Скриншот",
                                 icon=ft.Icons.CAMERA_ALT_OUTLINED,
                                 bgcolor=TEXT_PRIMARY,
                                 color=BG_COLOR,
