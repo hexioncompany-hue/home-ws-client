@@ -22,7 +22,7 @@ jobs:
 
       - name: Build unsigned IPA
         run: |
-          flet build ipa --project "PCRemote" --org "com.local.pcremote" --flutter-build-args=--no-codesign
+          printf 'y\ny\ny\n' | flet build ipa --project "PCRemote" --org "com.local.pcremote" --flutter-build-args=--no-codesign
 
       - name: Package IPA if unsigned archive was produced
         run: |
