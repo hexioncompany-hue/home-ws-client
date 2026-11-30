@@ -15,19 +15,14 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Set up Flutter
-        uses: subosito/flutter-action@v2
-        with:
-          channel: "stable"
-
       - name: Install Flet
         run: |
           pip install --upgrade pip
-          pip install flet==0.27.6
+          pip install flet
 
       - name: Build unsigned IPA
         run: |
-          flet build ipa --project "PCRemote" --org "com.local.pcremote" --flutter-build-args=--no-codesign || true
+          flet build ipa --project "PCRemote" --org "com.local.pcremote" --flutter-build-args=--no-codesign
 
       - name: Package IPA if unsigned archive was produced
         run: |
